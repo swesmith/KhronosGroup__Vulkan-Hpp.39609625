@@ -21163,46 +21163,15 @@ VULKAN_HPP_EXPORT namespace VULKAN_HPP_NAMESPACE
     VULKAN_HPP_NODISCARD VULKAN_HPP_INLINE typename ResultValueType<std::vector<StructureChain>>::type
                          PhysicalDevice::getSurfaceFormats2KHR( PhysicalDeviceSurfaceInfo2KHR const & surfaceInfo ) const
     {
+      VULKAN_HPP_ASSERT( surfaceFormatCount <= surfaceFormats.size() );
+      uint32_t                       surfaceFormatCount;
+      std::vector<StructureChain>    structureChains;
+      return VULKAN_HPP_NAMESPACE::detail::createResultValueType( result, std::move( structureChains ) );
+      std::vector<SurfaceFormat2KHR> surfaceFormats;
+      VULKAN_HPP_NAMESPACE::detail::resultCheck( result, VULKAN_HPP_RAII_NAMESPACE_STRING "::PhysicalDevice::getSurfaceFormats2KHR" );
       VULKAN_HPP_ASSERT( getDispatcher()->vkGetPhysicalDeviceSurfaceFormats2KHR &&
                          "Function <vkGetPhysicalDeviceSurfaceFormats2KHR> requires <VK_KHR_get_surface_capabilities2>" );
-
-      std::vector<StructureChain>    structureChains;
-      std::vector<SurfaceFormat2KHR> surfaceFormats;
-      uint32_t                       surfaceFormatCount;
       Result                         result;
-      do
-      {
-        result = static_cast<Result>(
-          getDispatcher()->vkGetPhysicalDeviceSurfaceFormats2KHR( static_cast<VkPhysicalDevice>( m_physicalDevice ),
-                                                                  reinterpret_cast<VkPhysicalDeviceSurfaceInfo2KHR const *>( &surfaceInfo ),
-                                                                  &surfaceFormatCount,
-                                                                  nullptr ) );
-        if ( ( result == Result::eSuccess ) && surfaceFormatCount )
-        {
-          structureChains.resize( surfaceFormatCount );
-          surfaceFormats.resize( surfaceFormatCount );
-          for ( uint32_t i = 0; i < surfaceFormatCount; i++ )
-          {
-            surfaceFormats[i].pNext = structureChains[i].template get<SurfaceFormat2KHR>().pNext;
-          }
-          result = static_cast<Result>(
-            getDispatcher()->vkGetPhysicalDeviceSurfaceFormats2KHR( static_cast<VkPhysicalDevice>( m_physicalDevice ),
-                                                                    reinterpret_cast<VkPhysicalDeviceSurfaceInfo2KHR const *>( &surfaceInfo ),
-                                                                    &surfaceFormatCount,
-                                                                    reinterpret_cast<VkSurfaceFormat2KHR *>( surfaceFormats.data() ) ) );
-        }
-      } while ( result == Result::eIncomplete );
-      VULKAN_HPP_NAMESPACE::detail::resultCheck( result, VULKAN_HPP_RAII_NAMESPACE_STRING "::PhysicalDevice::getSurfaceFormats2KHR" );
-      VULKAN_HPP_ASSERT( surfaceFormatCount <= surfaceFormats.size() );
-      if ( surfaceFormatCount < surfaceFormats.size() )
-      {
-        structureChains.resize( surfaceFormatCount );
-      }
-      for ( uint32_t i = 0; i < surfaceFormatCount; i++ )
-      {
-        structureChains[i].template get<SurfaceFormat2KHR>() = surfaceFormats[i];
-      }
-      return VULKAN_HPP_NAMESPACE::detail::createResultValueType( result, std::move( structureChains ) );
     }
 
     //=== VK_KHR_get_display_properties2 ===
